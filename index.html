@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masoom | Lighting Up Night Schools</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="#" aria-label="Masoom home"><img class="logo" src="logo.png" alt="Masoom"></a>
+<nav id="links"><a href="#" class="active">Home</a><a href="#about">About Us</a><a href="#programs">Our Programs</a><a href="#impact">Our Impact</a><a href="#join">Get Involved</a></nav>
+<a class="button donate" href="https://masoomeducation.org/donate/"><img src="heart.svg" alt="">Donate Now</a>
+<button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><img src="menu.svg" alt=""></button></header>
+<main>
+<section class="hero">
+<div class="copy">
+<svg class="moon" viewBox="0 0 120 104" fill="none" stroke="#f5b51b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M52 15C7 31 36 98 83 68Q41 67 52 15Z"/><path d="M83 7Q84 26 98 27Q83 30 82 44Q80 29 68 28Q82 25 83 7ZM104 48Q105 56 112 57Q105 58 104 66Q102 58 96 57Q103 55 104 48Z"/><path d="M9 61v14m-6-7h12M47 91v9m-4-4h8"/></svg>
+<h1>Lighting up<br><em>night schools.<svg viewBox="0 0 490 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffca38" d="M2 20Q179 -9 481 8L467 10L486 15Q226 6 10 24Z"/></svg></em></h1>
+<p>Masoom helps young people who work by day continue their education at night and build brighter futures.</p>
+<div class="actions"><a class="button" href="#programs">Explore Our Work <img src="arrow-right.svg" alt=""></a><a class="more" href="#join">Get Involved <span>↗</span></a></div>
+</div>
+<div class="photo"><img id="slide" src="hero.webp" alt="Illustration of a student learning in an evening classroom">
+<svg class="edge" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffbf1" d="M0 0H96C-32 173 94 288 16 500H0Z"/></svg>
+<div class="controls"><output>01</output><i></i>03<button aria-label="Previous photo"><img src="arrow-left.svg" alt=""></button><button aria-label="Next photo"><img src="arrow-right.svg" alt=""></button></div></div></section>
+<section id="impact" aria-label="Our impact">
+<div><img src="school.svg" alt=""><strong>100</strong>Night Schools</div>
+<div><img src="graduation-cap.svg" alt=""><strong>94,000+</strong>Night School Students</div>
+<div><img src="book-open.svg" alt=""><strong>33</strong>Evening Learning Centers</div>
+<div><img src="briefcase-business.svg" alt=""><strong>4,500+</strong>Students Placed in Jobs</div>
+</section>
+<section id="programs"><h2>Our programs</h2><div class="grid"></div></section>
+<section id="about"><img src="49.webp" alt="Students raising their hands at a Masoom night school"><div><h2>About Masoom</h2><p>In 2008, Nikita Ketkar founded Masoom to support students who go to school after a day’s work. We work with teachers and school leaders to improve night classes and help students take their next steps into further study or employment.</p><a class="more" href="https://masoomeducation.org/about-us/">Read our story ↗</a></div></section>
+<section id="join"><h2>Get involved</h2><p>Give your time, partner with a school or help fund a student’s education.</p><div class="actions"><a class="button" href="https://masoomeducation.org/get-involved/">Volunteer or partner ↗</a><a class="more" href="https://masoomeducation.org/donate/">Donate Now ↗</a></div></section></main>
+<footer>© Masoom Education <a href="https://masoomeducation.org/contact-us/">Contact Us</a><a href="https://masoomeducation.org/about-us/#legal-doc">Legal & Financial Documents</a></footer>
+<script>
+const photos=[['hero','Illustration of a student learning in an evening classroom'],[49,'Students participating in a night class'],[38,'Career Cell trainees']]
+let index=0
+document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{
+index=(index+(i?1:2))%3
+slide.src=photos[index][0]+'.webp'
+slide.alt=photos[index][1]
+document.querySelector('output').value='0'+(index+1)
+})
+const menu=document.querySelector('#toggle'),nav=document.querySelector('nav')
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}
+const programs=[
+[49,'Night School Transformation','Teachers and school leaders strengthen classroom teaching and prepare students for their SSC exams.','our-program-night-school-transformation-program'],
+[40,'Evening Learning Centers','Evening classes give learners who left school a way to return and finish secondary education.','our-programs-evening-learning-center'],
+[38,'Career Cell','Counselling, skills training and job placements help students move from school into work.','our-programs-career-cell'],
+[57,'Tech on Wheels','Mobile computer labs bring practical digital skills to students at their schools.','our-programs-tech-on-wheels']]
+document.querySelector('.grid').innerHTML=programs.map(([id,name,desc,url])=>`<a href="https://masoomeducation.org/${url}/"><img loading="lazy" src="${id}.webp" alt=""><h3>${name} ↗</h3>${desc}</a>`).join('')
+</script></html>
