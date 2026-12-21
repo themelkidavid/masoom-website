@@ -523,3 +523,78 @@ footer a:hover {
     object-position: 65% center;
   }
 }
+
+.horizon {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back {
+    transform: translateY(var(--shift, 0px)) scale(var(--zoom, 1.02));
+  }
+  #dusk .back {
+    animation: approach 3.2s cubic-bezier(0.16, 0.7, 0.25, 1) both;
+  }
+  #dusk h1,
+  #dusk em,
+  #dusk p {
+    animation: unfold 1s cubic-bezier(0.18, 0.8, 0.24, 1) backwards;
+  }
+  .scene em {
+    display: inline-block;
+  }
+  #dusk em {
+    animation-delay: 0.19s;
+  }
+  #dusk p {
+    animation-delay: 0.34s;
+  }
+  .scene h2 {
+    transform: translateY(var(--rise));
+  }
+  .scene h2 em {
+    transform: translateX(var(--spread));
+  }
+  .scene .copy p,
+  .scene .actions {
+    translate: 0 var(--rise);
+  }
+  .horizon {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    height: min(20vh, 16vw);
+    top: 0;
+    fill: none;
+    stroke: #ffedba;
+    stroke-width: 2.5;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: var(--sweep, 1);
+    opacity: var(--light, 0);
+    filter: drop-shadow(0 0 3px #ffad36) drop-shadow(0 0 9px #ff6400)
+      drop-shadow(0 0 17px #ff8a00);
+  }
+  .horizon path {
+    vector-effect: non-scaling-stroke;
+  }
+  @keyframes approach {
+    from {
+      scale: 1.19;
+    }
+    to {
+      scale: 1;
+    }
+  }
+  @keyframes unfold {
+    from {
+      clip-path: inset(0 100% -15% 0);
+      transform: translateY(32px) scale(0.91);
+      opacity: 0;
+    }
+    to {
+      clip-path: inset(0 -5% -15% 0);
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
