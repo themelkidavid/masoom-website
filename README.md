@@ -1,7 +1,7 @@
-# Masoom Education homepage
+# Masoom Education
 
-Responsive homepage concept. Run `python3 -m http.server 8080` here and visit http://localhost:8080. No build step is required.
+Static GitHub Pages release for /masoom-website/. Serve the parent folder with python3 -m http.server 8080 and open http://localhost:8080/masoom-website/. No build or third-party scripts are needed.
 
-Program details, donations and volunteer links point to Masoom’s existing website. The dusk, classroom and morning scenes are AI illustrations. They do not depict actual beneficiaries. Program photos, logo and impact figures come from masoomeducation.org. Verify usage rights and figures before publication.
+The homepage and four program routes use scroll-linked scenes. Program controls also support manual selection and optional playback. Reduced motion uses direct chapter selection. The page guide links to the current page's headings. Official forms and payments remain on masoomeducation.org.
 
-Font and icon license files are included.
+The student stories, program photos, documents and published figures come from Masoom Education. The homepage hero portrait is AI-generated. Dusk and dawn are illustrative scenes from the original Pages branch. Font and icon licenses are included.
