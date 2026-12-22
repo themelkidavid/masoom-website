@@ -96,3 +96,78 @@ body:has(dialog[open]){overflow:hidden}
  .screen:after{background:linear-gradient(transparent,#080e1ceb 32%,#080e1c)}
  .banner img,.banner>div{transform:none!important}
 }
+
+/* Chapter controls and visual signatures for the four feature pages */
+.sequence {touch-action:pan-y pinch-zoom}
+.feature .slug,.feature .go{display:flex;align-items:center;gap:20px}
+.feature .slug{justify-content:space-between;max-width:515px}
+.counter{font:700 13px dm;letter-spacing:.09em}
+.feature .storycopy svg{width:134px;margin:14px 0}
+.feature .beats>div{align-self:center}
+.feature .ink{stroke-dasharray:1;stroke-dashoffset:calc(.68 - var(--p,0)*.68)}
+.year{transform:translateX(calc(185px * var(--p,0)))}
+.orbit{transform:translateX(calc(var(--p,0)*95px)) rotate(calc(180deg * var(--p,0)));transform-origin:54px 27px}
+.beam{opacity:calc(.3 + .7 * var(--p,0))}
+.feature .transport{margin-top:24px}
+.feature .go{margin-top:20px}
+.feature .to{margin:0;white-space:nowrap}
+.act{background:var(--tint);border-radius:100px;font:bold 16px dm;color:#081222;padding:15px 22px}
+.act:hover{background:white}
+.feature .beats h2{font-size:clamp(50px,5.6vw,92px)}
+.feature .beats p{max-width:535px}
+.portraits .screen{background:radial-gradient(ellipse at 72% 46%,#78472b,#101729 48%,#080e1c 80%)}
+.portraits .screen:after{background:linear-gradient(90deg,#080e1cc4,transparent 60%)}
+.portraits .images{inset:17% auto auto 61%;width:clamp(220px,26vw,490px);height:65%;transform:rotate(calc(-4deg + var(--p,0)*8deg));background:#f9eccf;border:10px solid #f9eccf;border-bottom-width:38px;box-shadow:0 25px 55px #0006;overflow:hidden}
+.portraits .images img{object-position:50% 26%}
+.portraits .storycopy{width:60vw}
+@media(max-width:900px){
+ .feature .storycopy{width:100%;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .feature .beats h2{font-size:clamp(36px,9.8vw,62px);margin-bottom:12px}
+ .feature .beats p{font-size:16px;line-height:1.4}
+ .feature .storycopy svg{width:96px;margin:7px 0}
+ .feature .transport,.feature .go{margin-top:15px;gap:12px}
+ .feature .act{font-size:14px;padding:14px 16px}
+ .feature .to{font-size:14px}
+ .feature .screen:after{background:linear-gradient(#080e1c91,transparent 18%,#080e1c66 32%,#080e1cf5 49%,#080e1c 67%)}
+ .portraits .screen:after{background:none}
+ .portraits .images{height:clamp(145px,33svh,390px);width:clamp(124px,27svh,320px);top:11%;left:50%;translate:-50% 0;border-width:6px 6px 19px}
+ .portraits .screen{background:radial-gradient(ellipse at 50% 20%,#65402e,#101729 39%,#080e1c 75%)}
+ .feature .storycopy h1{font-size:12px}
+}
+@media(max-height:760px) and (max-width:900px){
+ .feature .storycopy{padding-bottom:14px}
+ .feature .transport,.feature .go{margin-top:9px}
+ .feature .beats h2{font-size:clamp(29px,5svh,38px)}
+ .feature .beats p{font-size:15px}
+ .feature .storycopy svg{margin:4px 0;width:80px}
+ .feature .screen:after{background:linear-gradient(transparent,#080e1ceb 42%,#080e1c 70%)}
+ .portraits .screen:after{background:none}
+ .portraits .images{height:27svh;width:22svh;top:14%}
+}
+@media(max-width:360px){
+ .feature .act,.feature .to{font-size:13px}
+ .feature .act{padding-inline:11px}
+ .feature .transport{gap:7px}
+ .feature .go{gap:10px}
+}
+@media(max-height:540px),(prefers-reduced-motion:reduce){
+ .portraits .storycopy{padding-top:max(245px,48svh)}
+ .portraits .images{max-height:32svh;top:85px;width:24svh}
+ .feature .screen{min-height:100svh}
+}
+@media(max-height:540px) and (min-width:901px){
+ .portraits .images{left:65%;max-height:65%;width:25vw}
+}
+@media(max-width:900px) and (min-height:761px){
+ .portraits .images{top:13%;height:min(38svh,440px);width:min(30svh,350px)}
+ .feature .storycopy{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+}
+@media(max-width:900px){
+ .feature .counter:before{content:'← Swipe →';margin-right:12px;font-weight:400;letter-spacing:0;color:#fff}
+ .feature .counter{font-size:12px}
+ .feature .beat{text-align:center}
+}
+@media(max-width:355px){.feature .counter:before{display:none}}
+@media(prefers-reduced-motion:reduce) and (max-width:900px){
+ .portraits .images{height:30svh;width:24svh;top:78px}
+}

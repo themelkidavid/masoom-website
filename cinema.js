@@ -19,6 +19,9 @@
   const step=Math.round(x)
   if(active!==step){
    active=step
+   const counter=get('.counter')
+   if(counter)counter.textContent='0'+(step+1)+' / 03'
+   seq.querySelectorAll('.act').forEach((link,i)=>link.hidden=i!==step)
    beats.forEach((el,i)=>{
     el.style.visibility=i===step?'visible':'hidden'
     buttons[i].setAttribute('aria-pressed',i===step)
@@ -55,6 +58,25 @@
    if(simple.matches)draw(i)
    else scrollTo({top:seq.offsetTop+(seq.offsetHeight-get('.screen').offsetHeight)*i/2,behavior:'smooth'})
   })
+  // Horizontal gestures change chapters. Vertical swipes and pinch zoom stay native.
+  let start
+  seq.addEventListener('touchstart',e=>{
+   start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null
+  },{passive:true})
+  seq.addEventListener('touchcancel',()=>start=null)
+  seq.addEventListener('touchend',e=>{
+   if(!start)return
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+   start=null
+   if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)buttons[active+(dx<0?1:-1)]?.click()
+  },{passive:true})
+  buttons.forEach((b,i)=>b.addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+   e.preventDefault()
+   const target=buttons[i+(e.key==='ArrowLeft'?-1:1)]
+   target?.focus({preventScroll:true})
+   target?.click()
+  }))
   play.onclick=()=>{
    if(auto)return stop()
    pos=clamp((scrollY-seq.offsetTop)/(seq.offsetHeight-get('.screen').offsetHeight))
