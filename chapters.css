@@ -1,0 +1,48 @@
+.memoir .images{filter:blur(18px) saturate(.8);opacity:.54}
+.memoir .screen:after{background:linear-gradient(90deg,#080e1cf5,transparent)}
+.print{position:absolute;top:19%;right:12%;width:min(26vw,44svh);aspect-ratio:4/5;transform:rotate(calc(-4deg + 8deg * var(--p,0)));box-shadow:0 20px 60px #0008;background:#faf3e2;padding:10px 10px 32px}
+.print img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.memoir .storycopy{width:60vw}
+.memoir .beats h2{font-size:clamp(42px,5vw,80px)}
+.memoir .slug{gap:10px}
+.memoir .counter{white-space:nowrap}
+.memoir .ink{stroke-dashoffset:calc(.98 - var(--p,0)*.98)}
+.climb{transform:translate(calc(170px * var(--p,0)),calc(-31px * var(--p,0)))}
+.film{transform:translateX(calc(140px * var(--p,0)))}
+.jobswitch{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.jobswitch button,.copyaddr{width:auto;background:transparent;border-radius:24px;border:1px solid #998d75;font:bold 15px dm;color:#10172a;padding:0 16px;min-height:44px}
+.jobswitch button[aria-pressed=true],.copyaddr:hover{background:#10172a;color:white}
+.copyaddr{margin-top:10px}
+article .row[hidden]{display:none}
+.viewer{width:min(94vw,1024px);max-height:96svh;background:#0b1121;color:white;padding:14px}
+.viewer form{float:none;position:static;display:flex;justify-content:end;margin-bottom:8px}
+.viewer img{width:100%;height:64svh;object-fit:contain;touch-action:pan-y pinch-zoom}
+.viewer>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.viewer p{text-align:center;font-size:15px}
+.viewer button{flex:none;border:1px solid #ffffff70}
+@media(max-width:900px){
+ .memoir .screen:after{background:linear-gradient(transparent,#080e1cf2 58%)}
+ .memoir .storycopy{width:100%;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ .memoir .beats h2{font-size:clamp(34px,9vw,55px)}
+ .print{top:12%;left:50%;translate:-50% 0;width:min(30svh,310px);padding:6px 6px 18px}
+ .memoir .slug h1{letter-spacing:.06em}
+ .memoir .counter:before{display:none}
+ .memoir .counter:after{content:' ⇄'}
+ .jobswitch button{padding:0 12px}
+}
+@media(max-height:760px) and (max-width:900px){
+ .print{top:14%;width:22svh}
+ .memoir .beats h2{font-size:clamp(27px,4.8svh,36px)}
+ .memoir .storycopy{padding-bottom:10px}
+}
+@media(max-height:660px) and (max-width:900px){
+ .memoir .storycopy svg{display:none}
+ .memoir .slug{margin-bottom:10px}
+ .memoir .beats p{font-size:14px}
+ .print{width:20svh}
+}
+@media(prefers-reduced-motion:reduce),(max-height:540px){
+ .print{top:86px;width:min(28svh,32vw)}
+ .memoir .storycopy{padding-top:calc(104px + 35svh)}
+}
+@media(prefers-reduced-motion:reduce){.print{transform:none}}

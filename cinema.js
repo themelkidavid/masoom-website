@@ -61,7 +61,7 @@
   // Horizontal gestures change chapters. Vertical swipes and pinch zoom stay native.
   let start
   seq.addEventListener('touchstart',e=>{
-   start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null
+   start=e.touches.length===1&&!e.target.closest('button,a:not(.print)')?e.touches[0]:null
   },{passive:true})
   seq.addEventListener('touchcancel',()=>start=null)
   seq.addEventListener('touchend',e=>{
